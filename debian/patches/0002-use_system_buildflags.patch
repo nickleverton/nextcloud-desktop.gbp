@@ -14,7 +14,7 @@ any modification from these flags from package side.
  1 file changed, 1 deletion(-)
 
 diff --git a/src/csync/CMakeLists.txt b/src/csync/CMakeLists.txt
-index 5bdd5e5..3483342 100644
+index 382eab2..5e3b077 100644
 --- a/src/csync/CMakeLists.txt
 +++ b/src/csync/CMakeLists.txt
 @@ -14,7 +14,6 @@ set(LIBRARY_SOVERSION "0")

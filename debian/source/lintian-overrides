@@ -15,6 +15,8 @@ very-long-line-length-in-source-file * [doc/_shared_assets/themes/nextcloud_com/
 very-long-line-length-in-source-file * [doc/_shared_assets/themes/nextcloud_release/static/*]
 very-long-line-length-in-source-file * [doc/architecture.rst:*]
 very-long-line-length-in-source-file * [doc/faq.rst:*]
+very-long-line-length-in-source-file * [src/libsync/vfs/cfapi/shellext/CMakeLists.txt:*]
+very-long-line-length-in-source-file * [test/testfiletagmodel.cpp:*]
 very-long-line-length-in-source-file * [translations/client_*]
 # test files have long json data representing a chat message
 very-long-line-length-in-source-file * [test/testtalkreply.cpp*]

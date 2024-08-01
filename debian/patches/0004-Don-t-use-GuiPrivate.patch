@@ -10,10 +10,10 @@ Forwarded: not-needed
  1 file changed, 5 deletions(-)
 
 diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
-index 7639f95..481a8f5 100644
+index 6e4acf2..7e00bd7 100644
 --- a/src/gui/CMakeLists.txt
 +++ b/src/gui/CMakeLists.txt
-@@ -10,10 +10,6 @@ if(QUICK_COMPILER)
+@@ -11,10 +11,6 @@ if(QUICK_COMPILER)
          )
  endif()
  
@@ -24,7 +24,7 @@ index 7639f95..481a8f5 100644
  if(CMAKE_BUILD_TYPE MATCHES Debug)
      add_definitions(-DQT_QML_DEBUG)
  endif()
-@@ -513,7 +509,6 @@ target_link_libraries(nextcloudCore
+@@ -557,7 +553,6 @@ target_link_libraries(nextcloudCore
    PUBLIC
    Nextcloud::sync
    Qt5::Widgets

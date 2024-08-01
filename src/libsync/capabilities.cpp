@@ -159,11 +159,27 @@ bool Capabilities::clientSideEncryptionAvailable() const
         return false;
     }
 
-    const auto capabilityAvailable = (major == 1 && minor >= 1);
+    const auto capabilityAvailable = (major >= 1 && minor >= 0);
     if (!capabilityAvailable) {
         qCInfo(lcServerCapabilities) << "Incompatible E2EE API version:" << version;
     }
     return capabilityAvailable;
+}
+
+double Capabilities::clientSideEncryptionVersion() const
+{
+    const auto foundEndToEndEncryptionInCaps = _capabilities.constFind(QStringLiteral("end-to-end-encryption"));
+    if (foundEndToEndEncryptionInCaps == _capabilities.constEnd()) {
+        return 1.0;
+    }
+
+    const auto properties = (*foundEndToEndEncryptionInCaps).toMap();
+    const auto enabled = properties.value(QStringLiteral("enabled"), false).toBool();
+    if (!enabled) {
+        return 0.0;
+    }
+
+    return properties.value(QStringLiteral("api-version"), "1.0").toDouble();
 }
 
 bool Capabilities::notificationsAvailable() const
@@ -180,6 +196,15 @@ bool Capabilities::isValid() const
 bool Capabilities::hasActivities() const
 {
     return _capabilities.contains("activity");
+}
+
+bool Capabilities::isClientStatusReportingEnabled() const
+{
+    if (!_capabilities.contains(QStringLiteral("security_guard"))) {
+        return false;
+    }
+    const auto securityGuardCaps = _capabilities[QStringLiteral("security_guard")].toMap();
+    return securityGuardCaps.contains(QStringLiteral("diagnostics")) && securityGuardCaps[QStringLiteral("diagnostics")].toBool();
 }
 
 QList<QByteArray> Capabilities::supportedChecksumTypes() const
@@ -227,6 +252,11 @@ bool Capabilities::bulkUpload() const
 bool Capabilities::filesLockAvailable() const
 {
     return _capabilities["files"].toMap()["locking"].toByteArray() >= "1.0";
+}
+
+bool Capabilities::filesLockTypeAvailable() const
+{
+    return _capabilities["files"].toMap()["api-feature-lock-type"].toByteArray() >= "1.0";
 }
 
 bool Capabilities::userStatus() const
@@ -332,6 +362,11 @@ bool Capabilities::uploadConflictFiles() const
         return envValue != 0;
 
     return _capabilities[QStringLiteral("uploadConflictFiles")].toBool();
+}
+
+bool Capabilities::groupFoldersAvailable() const
+{
+    return _capabilities[QStringLiteral("groupfolders")].toMap().value(QStringLiteral("hasGroupFolders"), false).toBool();
 }
 
 QStringList Capabilities::blacklistedFiles() const

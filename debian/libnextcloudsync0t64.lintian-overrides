@@ -1,0 +1,4 @@
+# libnextcloud isn't used outside this package, so we ship no symbol file
+libnextcloudsync0t64: no-symbols-control-file usr/lib/*/libnextcloudsync.so.*
+libnextcloudsync0t64: no-symbols-control-file usr/lib/*/libnextcloud_csync.so.*
+libnextcloudsync0t64: package-name-doesnt-match-sonames libnextcloud-csync0 libnextcloudsync0

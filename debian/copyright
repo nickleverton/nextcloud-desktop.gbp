@@ -98,7 +98,6 @@ Files: admin/win/tools/NCToolsShared/utility.h
        src/common/syncjournalfilerecord.h
        src/common/utility.cpp
        src/common/utility.h
-       src/common/utility_mac.cpp
        src/common/utility_unix.cpp
        src/common/utility_win.cpp
        src/common/vfs.cpp

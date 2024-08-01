@@ -1,11 +1,5 @@
 0001-fix-installationpath-of-dolphin-plugin.patch
 0002-use_system_buildflags.patch
 0003-Use-release-version-for-Debian.patch
+0004-GIT_SHA1-points-to-the-sha1-of-upstream.patch
 0004-Don-t-use-GuiPrivate.patch
-0005-fixed-detection-of-server-version-in-cmd-client-simi.patch
-0006-Fix-display-of-2FA-notification.patch
-0007-Simplify-check-for-file-record-sharing-permission.patch
-0008-Try-to-initialise-share-manager-again-if-we-receive-.patch
-0009-Don-t-block-loading-if-public-link-shares-are-disabl.patch
-0010-Don-t-display-the-placeholder-link-share-of-public-l.patch
-0011-Move-sharesChanged-signal-emission-to-handlePlacehol.patch

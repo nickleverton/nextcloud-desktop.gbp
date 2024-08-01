@@ -1,20 +1,62 @@
-nextcloud-desktop (3.7.3-1+deb12u2) bookworm; urgency=medium
+nextcloud-desktop (3.13.2-2) unstable; urgency=medium
 
-  * Backport patch to fix "Share options not working" (Closes: #1108184)
-    - Backport upstream merge-request #5446 (2 patches).
-    - Backport upstream merge-request #5489 (3 patches).
+  [ Christian Göttsche ]
+  * Clean generated images for building twice (Closes: #1045199)
 
- -- Sandro Knauß <hefee@debian.org>  Sun, 27 Jul 2025 21:39:43 +0200
+ -- Sandro Knauß <hefee@debian.org>  Thu, 01 Aug 2024 20:19:18 +0200
 
-nextcloud-desktop (3.7.3-1+deb12u1) bookworm; urgency=medium
+nextcloud-desktop (3.13.2-1) unstable; urgency=medium
 
-  * Backport patch to fix "fails to sync files with special chars like ':'"
-    (Closes: #1051071)
-  * Backport patch 'Two-factor authentication notifications unusable'
-    (Closes: #1056327)
-  * Update debian-branch in gbp.conf to point to the stable branch.
+  [ Christian Göttsche ]
+  * New upstream version 3.13.2
 
- -- Sandro Knauß <hefee@debian.org>  Tue, 12 Dec 2023 13:06:40 +0100
+  * d/patches: rebase
+  * d/changelog: fix typos
+  * d/control: bump std-version to 4.7.0 (no further changes)
+  * debian: update Lintian override
+  * d/copyright: drop superfluous file
+  * d/control: replace pkg-config with pkgconf
+
+  [ Sandro Knauß ]
+  * Add patch to show the upstream GIT_SHA1 from tarball.
+  * Need to explicitly import pkg-info.mk for DEB_VERSION.
+
+ -- Sandro Knauß <hefee@debian.org>  Tue, 30 Jul 2024 23:06:32 +0200
+
+nextcloud-desktop (3.11.0-1.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Rename libraries for 64-bit time_t transition.  Closes: #1063172
+
+ -- Benjamin Drung <bdrung@debian.org>  Wed, 28 Feb 2024 22:52:48 +0000
+
+nextcloud-desktop (3.11.0-1) unstable; urgency=medium
+
+  [ Michael Biebl ]
+  * Non-maintainer upload.
+  * Do not install legacy /usr/share/cloud-provider directory.
+    Since libcloudproviders 0.3.3+ the integration points are now directly
+    specified in the .desktop file. This avoids that Nautilus shows
+    Nextcloud shares twice. (Closes: #1056327)
+
+  [ Sandro Knauß ]
+  * New upstream release (3.11.0).
+
+ -- Sandro Knauß <hefee@debian.org>  Tue, 12 Dec 2023 12:42:22 +0100
+
+nextcloud-desktop (3.10.0-1) unstable; urgency=medium
+
+  * New upstream release (3.10.0).
+  * Update lintian-overrides.
+
+ -- Sandro Knauß <hefee@debian.org>  Sun, 08 Oct 2023 00:39:51 +0200
+
+nextcloud-desktop (3.9.0-1) unstable; urgency=medium
+
+  [ Sandro Knauß ]
+  * New upstream release (3.9.0).
+
+ -- Sandro Knauß <hefee@debian.org>  Thu, 29 Jun 2023 23:07:35 +0200
 
 nextcloud-desktop (3.7.3-1) unstable; urgency=medium
 
@@ -34,7 +76,7 @@ nextcloud-desktop (3.7.0-1) unstable; urgency=medium
   * New upstream release.
   * Update patch hunks.
   * Remove upstream applied patch.
-  * Add missing build-depdendency libkf5archive-dev.
+  * Add missing build-dependency libkf5archive-dev.
   * Bump Standards-Version (No changes needed).
   * KDE CMake actions are used to install dolphin plugin.
   * Update install locations of dolphin plugin.
@@ -156,7 +198,7 @@ nextcloud-desktop (3.3.1-1) unstable; urgency=medium
     - Remove backported patches.
     - Update patch to apply for new version.
     - Update hunks.
-  * Update build-dependecies.
+  * Update build-dependencies.
   * Bump Standards-Version.
   * Follow upstreams rename of internal library libocsync -> libnextcloud_csync.
   * Add libraries to support vfs to nextcloud-desktop package.
@@ -233,7 +275,7 @@ nextcloud-desktop (2.6.4-1) unstable; urgency=medium
   * Update standards version to 4.5.0, no changes needed.
   * Bump to dephelper 13.
   * delete .buildinfo after dh_sphinxdoc and not inside dh_missing.
-  * Remove dh-python3 from build-depdends.
+  * Remove dh-python3 from build-dependencies.
   * Add Built-Using: ${sphinxdoc:Built-Using} to the document package.
 
  -- Sandro Knauß <hefee@debian.org>  Mon, 04 May 2020 00:11:20 +0200
@@ -269,14 +311,14 @@ nextcloud-desktop (2.6.1-2) unstable; urgency=medium
 nextcloud-desktop (2.6.1-1) unstable; urgency=medium
 
   [ Sandro Knauß ]
-  * Update depdends from python-natuilus -> python3-nautilus. (Closes: #942776)
+  * Update depends from python-nautilus -> python3-nautilus. (Closes: #942776)
 
   [ Alf Gaida ]
   * New upstream version 2.6.1
-  * removed 0004-disable-git-hash-display.patch - will be superseeded
+  * removed 0004-disable-git-hash-display.patch - will be superseded
   * Make upstream cmake a bit more sane, introducing external version number
   * Fixed FTBFS in tests because of a wrong include
-  * Fixed debian/rules - use newly instroduced EXTERNAL_VERSION
+  * Fixed debian/rules - use newly introduced EXTERNAL_VERSION
   * Fixed debian/watch - replaced template with package name
 
  -- Alf Gaida <agaida@siduction.org>  Sun, 17 Nov 2019 20:35:13 +0100

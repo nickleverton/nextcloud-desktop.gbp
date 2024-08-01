@@ -1,7 +1,3 @@
-# TODO: OSX and LIB_ONLY seem to require this to go to binary dir only
-if(NOT TOKEN_AUTH_ONLY)
-endif()
-
 include(ECMEnableSanitizers)
 
 set(REQUIRED_QT_VERSION "5.15.0")
@@ -30,8 +26,14 @@ set_package_properties(Qt5Concurrent PROPERTIES
     TYPE REQUIRED
 )
 
+find_package(Qt5QuickWidgets ${REQUIRED_QT_VERSION} CONFIG QUIET)
+set_package_properties(Qt5QuickWidgets PROPERTIES
+    DESCRIPTION "Qt5 QuickWidgets component."
+    TYPE REQUIRED
+)
+
 find_package(Qt5WebEngineWidgets ${REQUIRED_QT_VERSION} CONFIG QUIET)
-if(APPLE)
+if(NOT BUILD_WITH_WEBENGINE)
     set_package_properties(Qt5WebEngineWidgets PROPERTIES
         DESCRIPTION "Qt5 WebEngineWidgets component."
         TYPE RECOMMENDED
@@ -44,7 +46,7 @@ else()
 endif()
 
 find_package(Qt5WebEngine ${REQUIRED_QT_VERSION} CONFIG QUIET)
-if(APPLE)
+if(NOT BUILD_WITH_WEBENGINE)
     set_package_properties(Qt5WebEngine PROPERTIES
         DESCRIPTION "Qt5 WebEngine component."
         TYPE RECOMMENDED
@@ -56,7 +58,7 @@ else()
     )
 endif()
 
-if(Qt5WebEngine_FOUND AND Qt5WebEngineWidgets_FOUND)
+if(BUILD_WITH_WEBENGINE AND Qt5WebEngine_FOUND AND Qt5WebEngineWidgets_FOUND)
   add_compile_definitions(WITH_WEBENGINE=1)
 endif()
 
@@ -106,6 +108,9 @@ if(WIN32)
 elseif(UNIX AND NOT APPLE)
   set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-z,relro -Wl,-z,now")
   set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,relro -Wl,-z,now")
+elseif(APPLE)
+  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-ld_classic")
+  set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-ld_classic")
 endif()
 
 set(QML_IMPORT_PATH ${CMAKE_SOURCE_DIR}/theme CACHE STRING "" FORCE)
