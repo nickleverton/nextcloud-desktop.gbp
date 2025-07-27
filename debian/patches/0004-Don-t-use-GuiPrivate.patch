@@ -1,0 +1,34 @@
+From: =?utf-8?q?Sandro_Knau=C3=9F?= <hefee@debian.org>
+Date: Fri, 3 Feb 2023 18:09:41 +0100
+Subject: Don't use GuiPrivate.
+
+It is not used anymore and it was patched out before.
+
+Forwarded: not-needed
+---
+ src/gui/CMakeLists.txt | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
+index 7639f95..481a8f5 100644
+--- a/src/gui/CMakeLists.txt
++++ b/src/gui/CMakeLists.txt
+@@ -10,10 +10,6 @@ if(QUICK_COMPILER)
+         )
+ endif()
+ 
+-if (NOT TARGET Qt5::GuiPrivate)
+-    message(FATAL_ERROR "Could not find GuiPrivate component of Qt5. It might be shipped as a separate package, please check that.")
+-endif()
+-
+ if(CMAKE_BUILD_TYPE MATCHES Debug)
+     add_definitions(-DQT_QML_DEBUG)
+ endif()
+@@ -513,7 +509,6 @@ target_link_libraries(nextcloudCore
+   PUBLIC
+   Nextcloud::sync
+   Qt5::Widgets
+-  Qt5::GuiPrivate
+   Qt5::Svg
+   Qt5::Network
+   Qt5::Xml

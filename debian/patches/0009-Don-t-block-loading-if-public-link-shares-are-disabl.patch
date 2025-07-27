@@ -1,0 +1,25 @@
+From: Claudio Cambra <claudio.cambra@nextcloud.com>
+Date: Fri, 24 Feb 2023 13:40:17 +0100
+Subject: Don't block loading if public link shares are disabled
+
+Signed-off-by: Claudio Cambra <claudio.cambra@nextcloud.com>
+---
+ src/gui/filedetails/sharemodel.cpp | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/src/gui/filedetails/sharemodel.cpp b/src/gui/filedetails/sharemodel.cpp
+index 80a0484..df79442 100644
+--- a/src/gui/filedetails/sharemodel.cpp
++++ b/src/gui/filedetails/sharemodel.cpp
+@@ -298,10 +298,7 @@ void ShareModel::initShareManager()
+     }
+ 
+     bool sharingPossible = true;
+-    if (!publicLinkSharesEnabled()) {
+-        qCWarning(lcSharing) << "Link shares have been disabled";
+-        sharingPossible = false;
+-    } else if (!canShare()) {
++    if (!canShare()) {
+         qCWarning(lcSharing) << "The file cannot be shared because it does not have sharing permission.";
+         sharingPossible = false;
+     }
