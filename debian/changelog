@@ -1,3 +1,10 @@
+nextcloud-desktop (3.13.2-2~njl12+1) bookworm-backports; urgency=medium
+
+  * Rebuild for bookworm-backports.
+  * Undo t64 transition changes (re: #1063172)
+
+ -- Nick Leverton <nick@leverton.org>  Sat, 28 Mar 2026 20:51:10 +0000
+
 nextcloud-desktop (3.13.2-2) unstable; urgency=medium
 
   [ Christian Göttsche ]
