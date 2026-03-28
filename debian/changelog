@@ -1,3 +1,12 @@
+nextcloud-desktop (3.13.4-60-g1c547b8268-1~njl12+1) bookworm-backports; urgency=medium
+
+  * Build non-tagged tip of stable-3.13 branch, including backported fixes.
+    This includes all patches applied to LTS 3.12.8 and non-released 3.12.9.
+    v3.13.4 was the last version where upstream defaulted to Qt5; v3.14.0
+    onwards is hard-coded for Qt6 despite retaining many Qt5 build paths.
+
+ -- Nick Leverton <nick@leverton.org>  Sat, 28 Mar 2026 23:24:59 +0000
+
 nextcloud-desktop (3.13.2-2~njl12+1) bookworm-backports; urgency=medium
 
   * Rebuild for bookworm-backports.
