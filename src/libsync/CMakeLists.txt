@@ -1,4 +1,5 @@
 project(libsync)
+find_package(KF5Archive REQUIRED)
 include(DefinePlatformDefaults)
 
 set(CMAKE_AUTOMOC TRUE)
@@ -24,6 +25,15 @@ set(libsync_SRCS
     capabilities.cpp
     clientproxy.h
     clientproxy.cpp
+    clientstatusreporting.h
+    clientstatusreporting.cpp
+    clientstatusreportingcommon.h
+    clientstatusreportingcommon.cpp
+    clientstatusreportingdatabase.h
+    clientstatusreportingdatabase.cpp
+    clientstatusreportingnetwork.h
+    clientstatusreportingnetwork.cpp
+    clientstatusreportingrecord.h
     cookiejar.h
     cookiejar.cpp
     discovery.h
@@ -32,6 +42,8 @@ set(libsync_SRCS
     discoveryphase.cpp
     encryptfolderjob.h
     encryptfolderjob.cpp
+    encryptedfoldermetadatahandler.h
+    encryptedfoldermetadatahandler.cpp
     filesystem.h
     filesystem.cpp
     helpers.cpp
@@ -53,8 +65,8 @@ set(libsync_SRCS
     owncloudpropagator.cpp
     nextcloudtheme.h
     nextcloudtheme.cpp
-    abstractpropagateremotedeleteencrypted.h
-    abstractpropagateremotedeleteencrypted.cpp
+    basepropagateremotedeleteencrypted.h
+    basepropagateremotedeleteencrypted.cpp
     deletejob.h
     deletejob.cpp
     progressdispatcher.h
@@ -99,14 +111,28 @@ set(libsync_SRCS
     syncoptions.cpp
     theme.h
     theme.cpp
+    updatee2eefoldermetadatajob.h
+    updatee2eefoldermetadatajob.cpp
+    updatemigratede2eemetadatajob.h
+    updatemigratede2eemetadatajob.cpp
+    updatee2eefolderusersmetadatajob.h
+    updatee2eefolderusersmetadatajob.cpp
     clientsideencryption.h
     clientsideencryption.cpp
     clientsideencryptionjobs.h
     clientsideencryptionjobs.cpp
+    clientsideencryptionprimitives.h
+    clientsideencryptionprimitives.cpp
     datetimeprovider.h
     datetimeprovider.cpp
+    rootencryptedfolderinfo.h
+    rootencryptedfolderinfo.cpp
+    foldermetadata.h
+    foldermetadata.cpp
     ocsuserstatusconnector.h
     ocsuserstatusconnector.cpp
+    rootencryptedfolderinfo.cpp
+    rootencryptedfolderinfo.h
     userstatusconnector.h
     userstatusconnector.cpp
     ocsprofileconnector.h
@@ -169,7 +195,7 @@ IF (NOT APPLE)
     )
 ENDIF(NOT APPLE)
 
-find_package(Qt5 REQUIRED COMPONENTS WebSockets)
+find_package(Qt5 REQUIRED COMPONENTS WebSockets Xml Sql)
 
 add_library(nextcloudsync SHARED ${libsync_SRCS})
 add_library(Nextcloud::sync ALIAS nextcloudsync)
@@ -183,11 +209,23 @@ target_link_libraries(nextcloudsync
   Qt5::Core
   Qt5::Network
   Qt5::WebSockets
+  Qt5::Xml
+  Qt5::Sql
+  KF5::Archive
 )
 
+target_compile_features(nextcloudsync
+    PRIVATE
+        cxx_std_17
+)
+
+target_compile_definitions(nextcloudsync PRIVATE OPENSSL_SUPPRESS_DEPRECATED)
+
+find_package(Qt5 REQUIRED COMPONENTS Gui Widgets Svg)
+target_link_libraries(nextcloudsync PUBLIC Qt5::Gui Qt5::Widgets Qt5::Svg)
+
 if (NOT TOKEN_AUTH_ONLY)
-    find_package(Qt5 REQUIRED COMPONENTS Widgets Svg)
-    target_link_libraries(nextcloudsync PUBLIC Qt5::Widgets Qt5::Svg qt5keychain)
+    target_link_libraries(nextcloudsync PUBLIC qt5keychain)
 endif()
 
 if(Inotify_FOUND)
@@ -216,6 +254,8 @@ set_target_properties(
       LIBRARY_OUTPUT_NAME
         ${APPLICATION_EXECUTABLE}sync
       RUNTIME_OUTPUT_NAME
+        ${APPLICATION_EXECUTABLE}sync
+      ARCHIVE_OUTPUT_NAME
         ${APPLICATION_EXECUTABLE}sync
 )
 
